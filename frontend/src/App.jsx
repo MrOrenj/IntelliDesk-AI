@@ -1,34 +1,52 @@
 
-import { useState } from 'react'
-import Button from './components/ui/Button'
-import Input from './components/ui/Input'
+import DashboardLayout from './layouts/DashboardLayout'
+import Dashboard from './pages/Dashboard'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import Tickets from './pages/Tickets'
+import MyTasks from './pages/MyTasks'
+import Customers from './pages/Customers'
+import Reports from './pages/Reports'
+import Settings from './pages/Settings'
 
 function App() {
-  const [email, setEmail] = useState('')
-
-  const handleLogin = () => {
-    alert(`Email entered: ${email}`)
-  }
-
   return (
-    <div>
-      <h1>IntelliDesk AI</h1>
-      <p>AI-powered Helpdesk Management System</p>
-
-      <Input
-        label="Email Address"
-        name="email"
-        type="email"
-        placeholder="Enter your email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" replace />}
       />
 
-      <Button onClick={handleLogin}>
-        Login
-      </Button>
-    </div>
+      <Route
+        path="/dashboard"
+        element={
+          <DashboardLayout>
+            <Dashboard />
+          </DashboardLayout>
+        }
+      />
+      <Route
+  path="/tickets"
+  element={
+    <DashboardLayout>
+      <Tickets />
+    </DashboardLayout>
+  }
+/>
+<Route path="/mytasks" element={   <DashboardLayout>
+      <MyTasks />
+    </DashboardLayout>} />
+<Route path="/customers" element={   <DashboardLayout>
+      <Customers />
+    </DashboardLayout>} />
+<Route path="/reports" element={   <DashboardLayout>
+      <Reports />
+    </DashboardLayout>} />
+<Route path="/settings" element={   <DashboardLayout>
+      <Settings />
+    </DashboardLayout>} />  
+    </Routes>
   )
 }
+
 
 export default App

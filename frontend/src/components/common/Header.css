@@ -1,0 +1,55 @@
+
+.dashboard-header {
+  min-height: 90px;
+  padding: 20px 28px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-title h2 {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.header-title p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-search {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.header-search:focus {
+  border-color: #2563eb;
+}
+
+.notification-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #eff6ff;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.user-profile {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
